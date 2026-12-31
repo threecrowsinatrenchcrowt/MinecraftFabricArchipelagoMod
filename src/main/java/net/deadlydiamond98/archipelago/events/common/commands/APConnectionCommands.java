@@ -16,10 +16,10 @@ public class APConnectionCommands {
 
         // Connect Command /////////////////////////////////////////////////////////////////////////////////////////////
         dispatcher.register(start.then(CommandManager.literal("connect")
-                .then(CommandManager.argument("server", StringArgumentType.string())
+                .then(CommandManager.argument("server", ServerArgument.server())
                         .then(CommandManager.argument("player", StringArgumentType.string())
                                 .executes(context -> ArchipelagoServerConnector.connectToServer(
-                                        StringArgumentType.getString(context, "server"),
+                                        ServerArgument.get(context, "server"),
                                         StringArgumentType.getString(context, "player"),
                                         ""
                                 ))
@@ -28,10 +28,10 @@ public class APConnectionCommands {
         );
 
         dispatcher.register(CommandManager.literal("connect")
-                .then(CommandManager.argument("server", StringArgumentType.string())
+                .then(CommandManager.argument("server", ServerArgument.server())
                         .then(CommandManager.argument("player", StringArgumentType.string())
                                 .executes(context -> ArchipelagoServerConnector.connectToServer(
-                                        StringArgumentType.getString(context, "server"),
+                                        ServerArgument.get(context, "server"),
                                         StringArgumentType.getString(context, "player"),
                                         ""
                                 ))
@@ -41,11 +41,11 @@ public class APConnectionCommands {
 
         // Connect Command (with password) /////////////////////////////////////////////////////////////////////////////
         dispatcher.register(start.then(CommandManager.literal("connect")
-                .then(CommandManager.argument("server", StringArgumentType.string())
+                .then(CommandManager.argument("server", ServerArgument.server())
                         .then(CommandManager.argument("player", StringArgumentType.string())
                                 .then(CommandManager.argument("password", StringArgumentType.string())
                                         .executes(context -> ArchipelagoServerConnector.connectToServer(
-                                                StringArgumentType.getString(context, "server"),
+                                                ServerArgument.get(context, "server"),
                                                 StringArgumentType.getString(context, "player"),
                                                 StringArgumentType.getString(context, "password")
                                         ))
@@ -55,11 +55,11 @@ public class APConnectionCommands {
         );
 
         dispatcher.register(CommandManager.literal("connect")
-                .then(CommandManager.argument("server", StringArgumentType.string())
+                .then(CommandManager.argument("server", ServerArgument.server())
                         .then(CommandManager.argument("player", StringArgumentType.string())
                                 .then(CommandManager.argument("password", StringArgumentType.string())
                                         .executes(context -> ArchipelagoServerConnector.connectToServer(
-                                                StringArgumentType.getString(context, "server"),
+                                                ServerArgument.get(context, "server"),
                                                 StringArgumentType.getString(context, "player"),
                                                 StringArgumentType.getString(context, "password")
                                         ))
