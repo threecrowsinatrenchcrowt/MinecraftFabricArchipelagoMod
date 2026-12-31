@@ -5,6 +5,7 @@ import net.deadlydiamond98.archipelago.archipelago.ArchipelagoServerConnector;
 import net.deadlydiamond98.archipelago.archipelago.items.SavedArchipelagoItems;
 import net.deadlydiamond98.archipelago.archipelago.items.dataloader.APItemDataLoader;
 import net.deadlydiamond98.archipelago.events.common.*;
+import net.deadlydiamond98.archipelago.events.common.commands.ServerArgument;
 import net.deadlydiamond98.archipelago.init.APAdvancements;
 import net.deadlydiamond98.archipelago.init.APEffects;
 import net.deadlydiamond98.archipelago.init.APItems;
@@ -13,7 +14,9 @@ import net.deadlydiamond98.archipelago.networking.APNetworking;
 import net.deadlydiamond98.koalalib.config.KoalaConfigCreator;
 import net.deadlydiamond98.koalalib.updater.KoalaUpdateChecker;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.command.argument.serialize.ConstantArgumentSerializer;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,6 +33,8 @@ public class APMod implements ModInitializer {
 		KoalaConfigCreator.addModConfig(MOD_ID, APModConfigs.Main.class);
 		KoalaUpdateChecker.addModUpdateChecker(MOD_ID);
 		ArchipelagoServerConnector.readLastConnectedServer();
+		ArgumentTypeRegistry.registerArgumentType(new Identifier(MOD_ID, "server"),
+				ServerArgument.class, ConstantArgumentSerializer.of(ServerArgument::server));
 
 		// Register Persistent State Items
 		SavedArchipelagoItems.register();
